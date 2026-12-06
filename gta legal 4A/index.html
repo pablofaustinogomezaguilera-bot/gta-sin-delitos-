@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo Abierto - Etapa 4A</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fd6f5; font-family: Arial, sans-serif; }
+  canvas { display: block; }
+  #ayuda { position: fixed; top: 12px; left: 12px; color: #fff; background: rgba(0,0,0,.45);
+           padding: 10px 14px; border-radius: 8px; font-size: 14px; line-height: 1.6; pointer-events: none; }
+  #pausa { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; gap: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; cursor: pointer; }
+  #pausa small { font-size: 15px; opacity: .85; }
+  #hud { position: fixed; top: 12px; right: 12px; color: #fff; background: rgba(0,0,0,.45); padding: 8px 14px;
+         border-radius: 8px; font-size: 15px; pointer-events: none; }
+  #aviso { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,.6);
+           padding: 8px 16px; border-radius: 8px; font-size: 16px; display: none; pointer-events: none; }
+  #dialogo { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(560px, 90vw);
+             box-sizing: border-box; color: #fff; background: rgba(20,24,32,.88); padding: 14px 18px;
+             border-radius: 10px; display: none; pointer-events: none; font-size: 17px; line-height: 1.4; }
+  #dialogo b { display: block; margin-bottom: 6px; color: #ffd98a; }
+  #dialogo small { display: block; margin-top: 8px; opacity: .7; font-size: 13px; }
+  #hud { min-width: 190px; }
+  .fila { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+  .barra { flex: 1; height: 10px; background: rgba(255,255,255,.25); border-radius: 5px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 100%; background: #6fcf6f; }
+  #mensaje { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,.65);
+             padding: 8px 16px; border-radius: 8px; font-size: 16px; display: none; pointer-events: none; }
+  #menu { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(380px, 90vw); box-sizing: border-box;
+          color: #fff; background: rgba(20,24,32,.92); padding: 16px 20px; border-radius: 12px; display: none; pointer-events: none; font-size: 17px; }
+  #menu b { font-size: 20px; color: #ffd98a; }
+  #menu .saldo { margin: 4px 0 10px; opacity: .85; }
+  #menu .plato { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.15); }
+  #menu small { display: block; margin-top: 10px; opacity: .7; font-size: 13px; }
+  #reiniciar { margin-top: 14px; padding: 8px 16px; font-size: 14px; border-radius: 8px; border: 0; cursor: pointer; background: #e8e8e8; }
+</style>
+</head>
+<body>
+
+<div id="ayuda">
+  WASD: moverse<br>
+  Shift: correr<br>
+  Ratón: mover la cámara<br>
+  E: hablar / entrar<br>
+  Esc: pausa
+</div>
+
+<div id="pausa">
+  <div>Haz clic para jugar</div>
+  <small>Etapa 4A: Ciudad del Inicio completa. Se guarda sola.</small>
+  <button id="reiniciar">Reiniciar partida</button>
+</div>
+
+<div id="hud"><span id="zona">Ciudad del Inicio</span>
+  <div class="fila">Hambre <span class="barra"><i id="hambreBarra"></i></span></div>
+  <div class="fila">Dinero <b id="dinero">$0</b></div>
+</div>
+<div id="mensaje"></div>
+<div id="menu"></div>
+<div id="aviso"></div>
+<div id="dialogo"><b id="dNombre"></b><span id="dTexto"></span><small id="dHint"></small></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/personajes.js"></script>
+<script src="js/npc.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/controles.js"></script>
+<script src="js/camara.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
